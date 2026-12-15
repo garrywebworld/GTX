@@ -645,7 +645,7 @@ body[data-theme="liquid-glass"] button.gtx-card{border-radius:999px}body[data-th
       </form>
 
       <div class="mt-4 pt-3 border-t border-white/10 text-[10px] opacity-65 text-center">
-        <i class="fa-solid fa-shield-heart mr-1"></i>Experimental encryption. Legacy messages are not encrypted. Device keys cannot be recovered.
+        <i class="fa-solid fa-shield-heart mr-1"></i>Messages are not end-to-end encrypted.
       </div>
     </div>
   </div>
@@ -816,7 +816,7 @@ body[data-theme="liquid-glass"] button.gtx-card{border-radius:999px}body[data-th
               <div class="flex items-center gap-2 text-xs opacity-75 truncate">
                 <span id="chatHeaderUsername" class="gtx-accent-text font-semibold truncate">@username</span>
                 <span>•</span>
-                <span id="chatHeaderTyping" class="text-[11px] text-emerald-400">Experimental encryption</span>
+                <span id="chatHeaderTyping" class="text-[11px] text-emerald-400">Real-Time Chatting</span>
               </div>
             </div>
           </div>
@@ -853,7 +853,6 @@ body[data-theme="liquid-glass"] button.gtx-card{border-radius:999px}body[data-th
           </div>
         </header>
 
-        <div class="px-3 py-1 text-xs opacity-75">Account encryption · <button onclick="unlockGTX21()" class="underline">Unlock this device</button></div>
 <!-- Messages Container -->
         <div id="gtx14MessageTools" class="px-3 pt-2 space-y-2 shrink-0">
         <input id="gtx14MessageSearch" type="search" placeholder="Search messages in this conversation..." oninput="gtx14ApplySearch(this.value)" class="w-full px-3 py-2 rounded-xl gtx-pill-input text-xs" />
@@ -948,11 +947,11 @@ body[data-theme="liquid-glass"] button.gtx-card{border-radius:999px}body[data-th
       <div class="flex items-center gap-3 mb-3"><div class="w-11 h-11 rounded-2xl gtx-accent-bg flex items-center justify-center"><i class="fa-solid fa-scale-balanced"></i></div><div><h2 class="text-xl font-black">GTX Messenger 2.1 — Terms & Conditions</h2><p class="text-xs opacity-70">Required before using the application</p></div></div>
       <div class="touch-scroll text-xs leading-relaxed space-y-3 pr-1">
         <p>By continuing, you agree to use GTX Messenger lawfully and respectfully. Do not use the service for harassment, threats, spam, impersonation or unlawful activity.</p>
-        <div class="p-3 rounded-2xl gtx-card border border-amber-400/40"><b class="text-amber-300">Administrator review notice</b><p class="mt-1">GTX Messenger administrators can review conversations and related account information when handling safety complaints, investigating reports, preventing abuse or enforcing community rules. Authorized access is limited to designated administrators and should be recorded in the administrator audit log. Do not send information you would not want reviewed for these stated purposes.</p></div>
-        <p>Reports may include conversation identifiers and details you submit. Voice messages are uploaded to the project's Firebase Storage. Data is retained according to the service operator's retention and deletion practices. This notice is an in-app disclosure, not a substitute for a complete published privacy policy or applicable legal review.</p>
+        <div class="p-3 rounded-2xl gtx-card border border-amber-400/40"><b>Messaging privacy update</b><p>Custom message encryption has been removed on all devices. New messages are stored as readable text in Firebase and may be accessed by authorized database operators. HTTPS protects transmission, not stored message contents. Previous encrypted messages may be unavailable. For requests about stronger encryption, send a friend request to an administrator and contact them. Never share passwords or sensitive information in chat.</p></div>
+        <p>Reports may include conversation identifiers and details you submit. Voice messaging is disabled. Data is retained according to the service operator's retention and deletion practices. This notice is an in-app disclosure, not a substitute for a complete published privacy policy or applicable legal review.</p>
         <p>Administrators may issue warnings, apply moderation labels, restrict accounts where justified, and send service-related notices through the mailbox. Labels are moderation metadata, not verified statements about a person's character.</p>
       </div>
-      <label class="flex items-start gap-2 mt-4 text-xs"><input id="gtx18TermsCheck" type="checkbox" class="mt-0.5"><span>I have read and agree to the Terms & Conditions and the administrator conversation-review disclosure.</span></label>
+      <label class="flex items-start gap-2 mt-4 text-xs"><input id="gtx18TermsCheck" type="checkbox" class="mt-0.5"><span>I have read and agree to the Terms & Conditions and the messaging privacy disclosure.</span></label>
       <button id="gtx18TermsAcceptBtn" onclick="gtx18AcceptTerms()" disabled class="mt-3 w-full py-3 rounded-2xl gtx-accent-bg font-extrabold text-sm opacity-50">Agree & Continue</button>
       <button onclick="handleLogout()" class="mt-2 text-xs opacity-70 hover:underline">Sign out instead</button>
     </section>
@@ -976,7 +975,7 @@ body[data-theme="liquid-glass"] button.gtx-card{border-radius:999px}body[data-th
       <div class="touch-scroll space-y-4 pr-1 flex-1">
         <div class="p-4 rounded-2xl gtx-card border border-emerald-400/35"><div class="flex items-center gap-2 mb-1"><i class="fa-solid fa-shield-heart text-emerald-400"></i><h3 class="text-lg font-black">Your privacy matters to us.</h3></div><p class="text-xs opacity-90 leading-relaxed">We have removed the Administrator Conversation Inspector from GTX Messenger because we respect user privacy. The app no longer provides administrators with a built-in feature to open and read private conversations between users.</p></div>
         <div class="space-y-2.5 text-xs"><div class="font-bold uppercase tracking-wider gtx-accent-text text-[11px]">What's New in Version 1.7</div>
-          <div class="p-3 rounded-2xl gtx-card"><b>Privacy-first administrator experience</b><div class="opacity-75 text-[11px]">The administrator encryption audit displays record status and timestamps only. Private message contents are not returned. This describes the app interface; it does not replace Firebase security rules or the published privacy policy.</div></div>
+          <div class="p-3 rounded-2xl gtx-card"><b>Messaging privacy</b><div>New messages are not end-to-end encrypted.</div></div>
           <div class="p-3 rounded-2xl gtx-card"><b>eDEX-inspired terminal theme</b><div class="opacity-75 text-[11px]">A futuristic interface skin with a technical grid, cyan highlights, subtle scanlines and terminal-style typography.</div></div>
           <div class="p-3 rounded-2xl gtx-card"><b>Four new color themes</b><div class="opacity-75 text-[11px]">eDEX UI, Oceanic, Solar Flare and Rose Quartz join the existing GTX themes.</div></div>
           <div class="p-3 rounded-2xl gtx-card"><b>Visual polish</b><div class="opacity-75 text-[11px]">Refined panel borders, accent glow, contrast and theme-specific surfaces while retaining the existing app layout.</div></div>
@@ -1436,7 +1435,6 @@ body[data-theme="liquid-glass"] button.gtx-card{border-radius:999px}body[data-th
           <button onclick="switchAdminTab('warnings')" id="adminTab_warnings" class="px-3.5 py-1.5 rounded-xl gtx-card text-xs font-bold">Warnings</button>
           <button onclick="switchAdminTab('reports')" id="adminTab_reports" class="px-3.5 py-1.5 rounded-xl gtx-card text-xs font-bold">Reported Content</button>
           <button onclick="switchAdminTab('audit')" id="adminTab_audit" class="px-3.5 py-1.5 rounded-xl gtx-card text-xs font-bold">Audit Logs</button>
-          <button onclick="switchAdminTab('inspector')" id="adminTab_inspector" class="px-3.5 py-1.5 rounded-xl gtx-card text-xs font-bold">Encryption Audit</button>
           <button onclick="switchAdminTab('mailbox')" id="adminTab_mailbox" class="px-3.5 py-1.5 rounded-xl gtx-card text-xs font-bold">Send Mail</button>
         </div>
         <input id="adminUserSearchInput" type="text" oninput="renderAdminActiveTab()" placeholder="Filter users, UIDs or @usernames..." class="px-3 py-1.5 rounded-xl gtx-pill-input text-xs w-60" />
@@ -1735,15 +1733,15 @@ body[data-theme="liquid-glass"] button.gtx-card{border-radius:999px}body[data-th
     ".write": false,
     "admins": {
       "$uid": {
-        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
+        ".read": "auth != null && (auth.uid === $uid || (auth.token.admin === true || auth.uid === '9SL98PcONqO81NMGePs7hxoy2Jq2' || auth.uid === '8u2LvEhcUoh282v5wK8aMzlraUy2'))",
         ".write": false
       }
     },
     "users": {
-      ".read": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+      ".read": "auth != null && ((auth.token.admin === true || auth.uid === '9SL98PcONqO81NMGePs7hxoy2Jq2' || auth.uid === '8u2LvEhcUoh282v5wK8aMzlraUy2') || root.child('admins').child(auth.uid).val() === true)",
       "$uid": {
-        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
-        ".write": "auth != null && (auth.uid === $uid || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+        ".read": "auth != null && (auth.uid === $uid || (auth.token.admin === true || auth.uid === '9SL98PcONqO81NMGePs7hxoy2Jq2' || auth.uid === '8u2LvEhcUoh282v5wK8aMzlraUy2') || root.child('admins').child(auth.uid).val() === true)",
+        ".write": "auth != null && (auth.uid === $uid || (auth.token.admin === true || auth.uid === '9SL98PcONqO81NMGePs7hxoy2Jq2' || auth.uid === '8u2LvEhcUoh282v5wK8aMzlraUy2') || root.child('admins').child(auth.uid).val() === true)",
         "status": {
           ".read": "auth != null"
         },
@@ -1758,6 +1756,11 @@ body[data-theme="liquid-glass"] button.gtx-card{border-radius:999px}body[data-th
           "$conversationId": {
             ".read": "auth != null && auth.uid === $uid",
             ".write": "auth != null && (auth.uid === $uid || root.child('conversations').child($conversationId).child('participants').child(auth.uid).val() === true || root.child('conversations').child($conversationId).child('members').child(auth.uid).val() === true)"
+          }
+        },
+        "blockedUsers": {
+          "$otherUid": {
+            ".read": "auth != null && (auth.uid === $uid || auth.uid === $otherUid)"
           }
         }
       }
@@ -1785,9 +1788,9 @@ body[data-theme="liquid-glass"] button.gtx-card{border-radius:999px}body[data-th
       }
     },
     "identities": {
-      ".read": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+      ".read": "auth != null && ((auth.token.admin === true || auth.uid === '9SL98PcONqO81NMGePs7hxoy2Jq2' || auth.uid === '8u2LvEhcUoh282v5wK8aMzlraUy2') || root.child('admins').child(auth.uid).val() === true)",
       "$identityId": {
-        ".read": "auth != null && (!data.exists() || data.child('ownerUid').val() === auth.uid || data.child('isPublic').val() === true || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+        ".read": "auth != null && (!data.exists() || data.child('ownerUid').val() === auth.uid || data.child('isPublic').val() === true || (auth.token.admin === true || auth.uid === '9SL98PcONqO81NMGePs7hxoy2Jq2' || auth.uid === '8u2LvEhcUoh282v5wK8aMzlraUy2') || root.child('admins').child(auth.uid).val() === true)",
         ".write": "auth != null && ((!data.exists() && newData.child('ownerUid').val() === auth.uid) || (data.exists() && data.child('ownerUid').val() === auth.uid && (!newData.exists() || newData.child('ownerUid').val() === auth.uid)))",
         ".validate": "!newData.exists() || (newData.hasChildren(['ownerUid', 'username', 'displayName', 'isPublic']) && newData.child('username').isString() && newData.child('displayName').isString())"
       }
@@ -1801,46 +1804,46 @@ body[data-theme="liquid-glass"] button.gtx-card{border-radius:999px}body[data-th
     },
     "conversationMembers": {
       "$conversationId": {
-        ".read": "auth != null && (!data.exists() || data.child(auth.uid).val() === true || data.child(auth.uid).child('active').val() === true || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+        ".read": "auth != null && (!data.exists() || data.child(auth.uid).val() === true || data.child(auth.uid).child('active').val() === true || (auth.token.admin === true || auth.uid === '9SL98PcONqO81NMGePs7hxoy2Jq2' || auth.uid === '8u2LvEhcUoh282v5wK8aMzlraUy2') || root.child('admins').child(auth.uid).val() === true)",
         ".write": "auth != null && ((!data.exists() && (newData.child(auth.uid).val() === true || newData.child(auth.uid).child('active').val() === true)) || (data.exists() && (data.child(auth.uid).val() === true || data.child(auth.uid).child('active').val() === true)))"
       }
     },
     "conversations": {
-      ".read": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+      ".read": "auth != null && ((auth.token.admin === true || auth.uid === '9SL98PcONqO81NMGePs7hxoy2Jq2' || auth.uid === '8u2LvEhcUoh282v5wK8aMzlraUy2') || root.child('admins').child(auth.uid).val() === true)",
       "$conversationId": {
-        ".read": "auth != null && (!data.exists() || data.child('participants').child(auth.uid).val() === true || data.child('members').child(auth.uid).val() === true || root.child('conversationMembers').child($conversationId).child(auth.uid).val() === true || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
-        ".write": "auth != null && ((!data.exists() && (newData.child('participants').child(auth.uid).val() === true || newData.child('members').child(auth.uid).val() === true)) || (data.exists() && (data.child('participants').child(auth.uid).val() === true || data.child('members').child(auth.uid).val() === true || root.child('conversationMembers').child($conversationId).child(auth.uid).val() === true || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)))"
+        ".read": "auth != null && (!data.exists() || data.child('participants').child(auth.uid).val() === true || data.child('members').child(auth.uid).val() === true || root.child('conversationMembers').child($conversationId).child(auth.uid).val() === true || (auth.token.admin === true || auth.uid === '9SL98PcONqO81NMGePs7hxoy2Jq2' || auth.uid === '8u2LvEhcUoh282v5wK8aMzlraUy2') || root.child('admins').child(auth.uid).val() === true)",
+        ".write": "auth != null && ((!data.exists() && (newData.child('participants').child(auth.uid).val() === true || newData.child('members').child(auth.uid).val() === true)) || (data.exists() && (data.child('participants').child(auth.uid).val() === true || data.child('members').child(auth.uid).val() === true || root.child('conversationMembers').child($conversationId).child(auth.uid).val() === true || (auth.token.admin === true || auth.uid === '9SL98PcONqO81NMGePs7hxoy2Jq2' || auth.uid === '8u2LvEhcUoh282v5wK8aMzlraUy2') || root.child('admins').child(auth.uid).val() === true)))"
       }
     },
     "messages": {
       "$conversationId": {
         ".read": "auth != null && (root.child('conversations').child($conversationId).child('participants').child(auth.uid).val() === true || root.child('conversations').child($conversationId).child('members').child(auth.uid).val() === true || root.child('conversationMembers').child($conversationId).child(auth.uid).val() === true)",
         "$messageId": {
-          ".write": "auth != null && !root.child('conversations').child($conversationId).child('blockedBy').exists() && (root.child('conversations').child($conversationId).child('participants').child(auth.uid).val() === true || root.child('conversations').child($conversationId).child('members').child(auth.uid).val() === true || root.child('conversationMembers').child($conversationId).child(auth.uid).val() === true)",
-          ".validate": "(data.exists() && !data.child('envelope20').exists() && newData.child('text').val() === data.child('text').val()) || (newData.child('deleted').val() === true && data.exists() && data.child('senderUid').val() === auth.uid) || (newData.child('envelope20').hasChildren(['v','iv','cipher','wrapped']) && !newData.child('text').exists() && !newData.child('replyTo').exists() && !newData.child('audioUrl').exists() && (data.exists() ? newData.child('senderUid').val() === data.child('senderUid').val() : newData.child('senderUid').val() === auth.uid))"
+          ".write": "auth != null && !root.child('conversations').child($conversationId).child('blockedBy').exists() && (root.child('conversations').child($conversationId).child('participants').child(auth.uid).val() === true || root.child('conversations').child($conversationId).child('members').child(auth.uid).val() === true || root.child('conversationMembers').child($conversationId).child(auth.uid).val() === true) && newData.exists()",
+          ".validate": "newData.child('senderUid').isString() && (data.exists() ? newData.child('senderUid').val() === data.child('senderUid').val() : newData.child('senderUid').val() === auth.uid) && ((data.exists() && data.child('envelope20').exists() && newData.child('envelope20').val() === data.child('envelope20').val() && !newData.child('text').exists()) || (!newData.child('envelope20').exists() && ((newData.child('deleted').val() === true && data.exists() && data.child('senderUid').val() === auth.uid && !newData.child('text').exists()) || (newData.child('text').isString() && (!data.exists() || data.child('senderUid').val() === auth.uid || newData.child('text').val() === data.child('text').val()))))) && (!data.exists() || data.child('senderUid').val() === auth.uid || (newData.child('deleted').val() === data.child('deleted').val() && newData.child('replyTo').val() === data.child('replyTo').val()))"
         }
       }
     },
     "userWarnings": {
       "$targetUid": {
-        ".read": "auth != null && (auth.uid === $targetUid || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+        ".read": "auth != null && (auth.uid === $targetUid || (auth.token.admin === true || auth.uid === '9SL98PcONqO81NMGePs7hxoy2Jq2' || auth.uid === '8u2LvEhcUoh282v5wK8aMzlraUy2') || root.child('admins').child(auth.uid).val() === true)",
         "$warningId": {
-          ".write": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+          ".write": "auth != null && ((auth.token.admin === true || auth.uid === '9SL98PcONqO81NMGePs7hxoy2Jq2' || auth.uid === '8u2LvEhcUoh282v5wK8aMzlraUy2') || root.child('admins').child(auth.uid).val() === true)",
           ".validate": "!newData.exists() || (newData.child('adminUid').val() === auth.uid && newData.child('reason').isString() && newData.child('createdAt').isNumber())"
         }
       }
     },
     "reports": {
-      ".read": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+      ".read": "auth != null && ((auth.token.admin === true || auth.uid === '9SL98PcONqO81NMGePs7hxoy2Jq2' || auth.uid === '8u2LvEhcUoh282v5wK8aMzlraUy2') || root.child('admins').child(auth.uid).val() === true)",
       "$reportId": {
-        ".write": "auth != null && (!data.exists() || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)"
+        ".write": "auth != null && (!data.exists() || (auth.token.admin === true || auth.uid === '9SL98PcONqO81NMGePs7hxoy2Jq2' || auth.uid === '8u2LvEhcUoh282v5wK8aMzlraUy2') || root.child('admins').child(auth.uid).val() === true)"
       }
     },
     "adminMailbox": {
       "$uid": {
-        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+        ".read": "auth != null && (auth.uid === $uid || (auth.token.admin === true || auth.uid === '9SL98PcONqO81NMGePs7hxoy2Jq2' || auth.uid === '8u2LvEhcUoh282v5wK8aMzlraUy2') || root.child('admins').child(auth.uid).val() === true)",
         "$messageId": {
-          ".write": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+          ".write": "auth != null && ((auth.token.admin === true || auth.uid === '9SL98PcONqO81NMGePs7hxoy2Jq2' || auth.uid === '8u2LvEhcUoh282v5wK8aMzlraUy2') || root.child('admins').child(auth.uid).val() === true)",
           ".validate": "!newData.exists() || (newData.child('subject').isString() && newData.child('body').isString() && newData.child('createdAt').isNumber())"
         }
       }
@@ -1848,21 +1851,26 @@ body[data-theme="liquid-glass"] button.gtx-card{border-radius:999px}body[data-th
     "adminUserTags": {
       ".read": "auth != null",
       "$uid": {
-        ".write": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)"
+        ".write": "auth != null && ((auth.token.admin === true || auth.uid === '9SL98PcONqO81NMGePs7hxoy2Jq2' || auth.uid === '8u2LvEhcUoh282v5wK8aMzlraUy2') || root.child('admins').child(auth.uid).val() === true)"
       }
     },
     "adminAuditLogs": {
-      ".read": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+      ".read": "auth != null && ((auth.token.admin === true || auth.uid === '9SL98PcONqO81NMGePs7hxoy2Jq2' || auth.uid === '8u2LvEhcUoh282v5wK8aMzlraUy2') || root.child('admins').child(auth.uid).val() === true)",
       "$logId": {
-        ".write": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)"
+        ".write": "auth != null && ((auth.token.admin === true || auth.uid === '9SL98PcONqO81NMGePs7hxoy2Jq2' || auth.uid === '8u2LvEhcUoh282v5wK8aMzlraUy2') || root.child('admins').child(auth.uid).val() === true)"
       }
     },
     "encryptionKeys20": {
-      "$uid": {
-        ".read": "auth != null",
-        ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.exists()",
-        ".validate": "newData.hasChildren(['n','e','kty']) && newData.child('kty').val() === 'RSA'"
-      }
+      ".read": false,
+      ".write": false
+    },
+    "accountKeys21": {
+      ".read": false,
+      ".write": false
+    },
+    "accountKeyBackups21": {
+      ".read": false,
+      ".write": false
     }
   }
 }`;
@@ -2938,7 +2946,7 @@ body[data-theme="liquid-glass"] button.gtx-card{border-radius:999px}body[data-th
       activeMessageUnsub = onValue(msgQuery, async (snap) => {
         const msgs = [];
         snap.forEach((child) => { msgs.push({ messageId: child.key, ...child.val() }); });
-        const decoded=await Promise.all(msgs.map(m=>open20(m,convId)));
+        const decoded=msgs.map(m=>m.envelope20?{...m,text:m.deleted?"This message was deleted":"[Previous message unavailable]",replyTo:null}:m);
         if(activeConversationId===convId)renderMessages(decoded);
       }, (err) => reportDatabaseError(`messages/${convId}`, err));
 
@@ -3216,28 +3224,12 @@ body[data-theme="liquid-glass"] button.gtx-card{border-radius:999px}body[data-th
     };
 
 
-    // GTX 2.0 experimental device encryption (not Signal or a ratchet).
-    const enc20=new TextEncoder(), dec20=new TextDecoder();
-    const b20=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
-    const u20=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-    let keyJobs20=new Map();
-    function local20(uid, value){return new Promise((resolve,reject)=>{const r=indexedDB.open('gtx20-device-keys',1);r.onupgradeneeded=()=>r.result.createObjectStore('keys');r.onerror=()=>reject(r.error);r.onsuccess=()=>{const d=r.result,t=d.transaction('keys',value?'readwrite':'readonly'),q=value?t.objectStore('keys').put(value,uid):t.objectStore('keys').get(uid);t.oncomplete=()=>{d.close();resolve(q.result)};t.onerror=()=>{d.close();reject(t.error)};};});}
-    async function fingerprint20(j){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc20.encode(JSON.stringify([j.n,j.e]))))).map(x=>x.toString(16).padStart(2,'0')).join('');}
-    // Account key backup: passphrase-derived AES-GCM, separate from legacy device keys.
-    const accountJobs21=new Map();
-    async function backupKey21(pass,salt){const material=await crypto.subtle.importKey('raw',enc20.encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
-    function accountLocal21(uid,value){return local20('account21:'+uid,value);}
-    function keys20(uid){if(!accountJobs21.has(uid)){const job=(async()=>{if(!crypto.subtle)throw Error('HTTPS required');const pubPath=ref(db,`accountKeys21/${uid}`), backupPath=ref(db,`accountKeyBackups21/${uid}`);let remote=(await get(pubPath)).val(), local=await accountLocal21(uid);if(local&&remote&&await fingerprint20(local.jwk)===await fingerprint20(remote))return local;
-      let backup=(await get(backupPath)).val();
-      if(!backup){if(remote)throw Error('Account key backup missing');const pass=prompt('Create an encryption recovery passphrase (at least 16 characters). Use the same passphrase on your other devices. Do not use your login password.');if(!pass||pass.length<16)throw Error('Encryption setup cancelled or passphrase too short');if(prompt('Confirm encryption recovery passphrase')!==pass)throw Error('Passphrases do not match');const pair=await crypto.subtle.generateKey({name:'RSA-OAEP',modulusLength:3072,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['encrypt','decrypt']);const jwk=await crypto.subtle.exportKey('jwk',pair.publicKey), privateJwk=await crypto.subtle.exportKey('jwk',pair.privateKey), salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await backupKey21(pass,salt);const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc20.encode(uid)},key,enc20.encode(JSON.stringify(privateJwk)));backup={salt:b20(salt),iv:b20(iv),cipher:b20(cipher),v:1};await update(ref(db),{[`accountKeys21/${uid}`]:jwk,[`accountKeyBackups21/${uid}`]:backup});remote=jwk;local={jwk,privateKey:await crypto.subtle.importKey('jwk',privateJwk,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt'])};}
-      else {if(!remote)throw Error('Account public key missing');const pass=prompt('Enter your GTX encryption recovery passphrase to unlock this device');if(!pass)throw Error('Encryption unlock cancelled');const key=await backupKey21(pass,u20(backup.salt));const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:u20(backup.iv),additionalData:enc20.encode(uid)},key,u20(backup.cipher));const j=JSON.parse(dec20.decode(plain));if(await fingerprint20(j)!==await fingerprint20(remote))throw Error('Account key mismatch');local={jwk:remote,privateKey:await crypto.subtle.importKey('jwk',j,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt'])};}
-      try{await accountLocal21(uid,local);}catch(e){console.warn('Key cache unavailable',e);}return local;})();accountJobs21.set(uid,job);job.catch(()=>accountJobs21.delete(uid));}return accountJobs21.get(uid);}
-    window.unlockGTX21=()=>{if(auth.currentUser)keys20(auth.currentUser.uid).then(()=>{showToast('Encryption unlocked. Reopen your conversation.');}).catch(e=>showToast('Encryption: '+e.message));};
-
-    async function seal20(conv,id,payload){const uid=currentUser.uid;await keys20(uid);const members=(await get(ref(db,`conversationMembers/${conv}`))).val()||{};const ids=Object.keys(members).filter(x=>members[x]===true||members[x]?.active===true);if(!ids.includes(uid))throw Error('Membership unavailable');const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']);const raw=await crypto.subtle.exportKey('raw',key), wrapped={}, accountKeys={};for(const member of ids){const account=(await get(ref(db,`accountKeys21/${member}`))).val();const j=account||(await get(ref(db,`encryptionKeys20/${member}`))).val();if(account)accountKeys[member]=true;if(!j)throw Error('All participants must open 2.0 first');const fp=await fingerprint20(j);if(member!==uid){const pin=`gtx20-pin-${uid}-${member}`;const previous=localStorage.getItem(pin);if(previous&&previous!==fp){showToast('Security warning: recipient encryption key changed.');}localStorage.setItem(pin,fp);}const pub=await crypto.subtle.importKey('jwk',j,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);wrapped[member]=b20(await crypto.subtle.encrypt({name:'RSA-OAEP'},pub,raw));}const iv=crypto.getRandomValues(new Uint8Array(12));const aad=enc20.encode(JSON.stringify([conv,id,uid]));const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad},key,enc20.encode(JSON.stringify(payload)));return {v:1,iv:b20(iv),cipher:b20(cipher),wrapped,accountKeys};}
-    async function open20(m,conv){if(m.deleted)return {...m,text:'This message was deleted',replyTo:null};if(!m.envelope20)return {...m,text:'[Legacy · unencrypted] '+(m.text||'')};try{const uid=currentUser.uid,e=m.envelope20,k=e.accountKeys?.[uid]?await keys20(uid):await local20(uid);if(!k)throw Error("Legacy device key required");const raw=await crypto.subtle.decrypt({name:'RSA-OAEP'},k.privateKey,u20(e.wrapped[uid]));const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:u20(e.iv),additionalData:enc20.encode(JSON.stringify([conv,m.messageId,m.senderUid]))},key,u20(e.cipher));const v=JSON.parse(dec20.decode(plain));return {...m,text:v.text,replyTo:v.replyTo||null};}catch(e){console.warn('GTX decryption:',e.name,e.message);return {...m,text:'[Encrypted message unavailable on this device]',replyTo:null};}}
-    onAuthStateChanged(auth,user=>{if(user)keys20(user.uid).catch(e=>showToast('Encryption: '+e.message));});
-
+    const draftInput21=document.getElementById('messageInput');
+    const draftTools21=document.createElement('div');draftTools21.className='flex items-center justify-between px-3 py-1 text-xs opacity-75';
+    const draftCount21=document.createElement('span');draftCount21.textContent='0 characters';
+    const clearDraft21=document.createElement('button');clearDraft21.type='button';clearDraft21.textContent='Clear draft';clearDraft21.onclick=()=>{draftInput21.value='';draftInput21.dispatchEvent(new Event('input',{bubbles:true}));};
+    draftTools21.append(draftCount21,clearDraft21);draftInput21.parentElement.before(draftTools21);
+    draftInput21.addEventListener('input',()=>{draftCount21.textContent=draftInput21.value.length+' characters';});
     window.handleSendMessage = async () => {
       if (!currentUser || !activeConversationId) return;
       const input = document.getElementById("messageInput");
@@ -3259,7 +3251,6 @@ body[data-theme="liquid-glass"] button.gtx-card{border-radius:999px}body[data-th
 
       try {
         const convId=activeConversationId;
-        const envelope20=await seal20(convId,newMsgRef.key,{text,replyTo:quoted});
         if(activeConversationId!==convId)throw Error("Conversation changed");
         await set(newMsgRef, {
           conversationId: activeConversationId,
@@ -3268,18 +3259,18 @@ body[data-theme="liquid-glass"] button.gtx-card{border-radius:999px}body[data-th
           senderUsername: persona.username,
           senderDisplayName: persona.displayName,
           senderPhotoURL: persona.photoURL,
-          envelope20,
+          text, replyTo: quoted,
           createdAt: now,
           deleted: false
         });
 
         await update(ref(db, `conversations/${activeConversationId}`), {
-          lastMessage: "Encrypted message",
+          lastMessage: text,
           lastMessageAt: now,
           updatedAt: now
         });
 
-        if(input.value.trim()===text)input.value="";
+        if(input.value.trim()===text){input.value="";draftCount21.textContent="0 characters";}
         window.clearReplyQuote();
         // Clear typing indicator
         set(ref(db, `conversations/${activeConversationId}/typing/${currentUser.uid}`), null);
@@ -3336,7 +3327,6 @@ body[data-theme="liquid-glass"] button.gtx-card{border-radius:999px}body[data-th
       const now = Date.now();
       try {
         const target=push(ref(db, `messages/${targetConvId}`));
-        const envelope20=await seal20(targetConvId,target.key,{text:`[Forwarded] ${messageToForward}`});
         await set(target, {
           conversationId: targetConvId,
           senderUid: currentUser.uid,
@@ -3344,12 +3334,12 @@ body[data-theme="liquid-glass"] button.gtx-card{border-radius:999px}body[data-th
           senderUsername: persona?.username || "user",
           senderDisplayName: persona?.displayName || "User",
           senderPhotoURL: persona?.photoURL || "",
-          envelope20,
+          text: `[Forwarded] ${messageToForward}`,
           createdAt: now,
           deleted: false
         });
         await update(ref(db, `conversations/${targetConvId}`), {
-          lastMessage: "Encrypted message",
+          lastMessage: `[Forwarded] ${messageToForward}`,
           lastMessageAt: now
         });
         closeModal("forwardModal");
@@ -4284,8 +4274,8 @@ body[data-theme="liquid-glass"] button.gtx-card{border-radius:999px}body[data-th
     window.editOwnMessage = async messageId => {
       if(!activeConversationId||!currentUser)return;
       try{const snap=await get(ref(db,`messages/${activeConversationId}/${messageId}`));if(!snap.exists())return;const m=snap.val();if(m.senderUid!==currentUser.uid||m.deleted)return;
-        const decoded=await open20({...m,messageId},activeConversationId);const value=prompt('Edit your message:',decoded.text||'');if(value===null)return;if(!value.trim()){showToast('Message cannot be empty.');return;}
-        await update(ref(db,`messages/${activeConversationId}/${messageId}`),{envelope20:await seal20(activeConversationId,messageId,{text:value.trim(),replyTo:decoded.replyTo||null}),text:null,replyTo:null,edited:true,editedAt:Date.now()});showToast('Message edited.');
+        if(m.envelope20){showToast("Previous message cannot be edited.");return;}const value=prompt('Edit your message:',m.text||'');if(value===null)return;if(!value.trim()){showToast('Message cannot be empty.');return;}
+        await update(ref(db,`messages/${activeConversationId}/${messageId}`),{text:value.trim(),edited:true,editedAt:Date.now()});showToast('Message edited.');
       }catch(e){reportDatabaseError('editMessage',e);}
     };
     window.openPasswordChange = () => gtx12EnsureModal('gtx12PasswordModal','Change password',`<form id="gtx12PasswordForm" class="space-y-3"><input id="gtx12CurrentPass" type="password" autocomplete="current-password" required placeholder="Current password" class="w-full p-3 rounded-xl gtx-pill-input"><input id="gtx12NewPass" type="password" autocomplete="new-password" required placeholder="New password" class="w-full p-3 rounded-xl gtx-pill-input"><input id="gtx12ConfirmPass" type="password" autocomplete="new-password" required placeholder="Confirm new password" class="w-full p-3 rounded-xl gtx-pill-input"><p class="text-xs opacity-70">At least 8 characters, including uppercase, lowercase and a special character.</p><button class="w-full p-3 rounded-xl gtx-accent-bg font-bold">Update password</button></form>`).querySelector('#gtx12PasswordForm').onsubmit=async e=>{e.preventDefault();const a=document.getElementById('gtx12CurrentPass').value,b=document.getElementById('gtx12NewPass').value,c=document.getElementById('gtx12ConfirmPass').value;if(!/^(?=.*[a-z])(?=.*[A-Z])(?=.*[^A-Za-z0-9]).{8,}$/.test(b)){showToast('Password does not meet requirements.');return;}if(b!==c){showToast('New passwords do not match.');return;}try{const credential=EmailAuthProvider.credential(currentUser.email,a);await reauthenticateWithCredential(currentUser,credential);await updatePassword(currentUser,b);showToast('Password updated successfully.');document.getElementById('gtx12PasswordModal').classList.add('hidden');}catch(err){showToast(err.message||'Could not update password.');}};
@@ -4481,7 +4471,7 @@ body[data-theme="liquid-glass"] button.gtx-card{border-radius:999px}body[data-th
 
 
     // ================= GTX MESSENGER 2.1 =================
-    const GTX18_TERMS_VERSION = "1_8-2026-11-28";
+    const GTX18_TERMS_VERSION = "2_1-2026-12-15";
     let gtx18MediaRecorder = null;
     let gtx18AudioChunks = [];
     let gtx18Recording = false;
@@ -4496,7 +4486,7 @@ body[data-theme="liquid-glass"] button.gtx-card{border-radius:999px}body[data-th
     }
     window.gtx18AcceptTerms=async()=>{
       if(!currentUser || !document.getElementById("gtx18TermsCheck").checked)return;
-      try{await set(ref(db,`users/${currentUser.uid}/termsAcceptance/${GTX18_TERMS_VERSION}`),{accepted:true,version:GTX18_TERMS_VERSION,acceptedAt:Date.now(),disclosure:"admin_conversation_review_for_safety_and_complaints"});document.getElementById("gtx18TermsModal").classList.add("hidden");showToast("Terms accepted. Welcome to GTX Messenger 2.1.");}
+      try{await set(ref(db,`users/${currentUser.uid}/termsAcceptance/${GTX18_TERMS_VERSION}`),{accepted:true,version:GTX18_TERMS_VERSION,acceptedAt:Date.now(),disclosure:"no_end_to_end_encryption_disclosed"});document.getElementById("gtx18TermsModal").classList.add("hidden");showToast("Terms accepted. Welcome to GTX Messenger 2.1.");}
       catch(e){reportDatabaseError("terms acceptance",e);showToast("Could not save acceptance. Please check Firebase rules.");}
     };
 
@@ -4518,28 +4508,12 @@ ${note}`,createdAt:now,fromAdminUid:currentUser.uid,reportId};const logId=push(r
     window.gtx18SetUserTag=async uid=>{if(!isCurrentUserAdmin||!currentUser||!uid||GTX_ADMIN_UIDS.includes(uid))return;const tag=prompt("Set moderation tag: friendly, neutral, or caution", "neutral");if(!tag)return;const allowed=["friendly","neutral","caution"];if(!allowed.includes(tag.toLowerCase())){showToast("Choose friendly, neutral, or caution.");return;}const note=(prompt("Optional moderation context (not a public character judgement):")||"").slice(0,500);try{const now=Date.now(),updates={};updates[`adminUserTags/${uid}`]={tag:tag.toLowerCase(),note,updatedAt:now,updatedBy:currentUser.uid};const id=push(ref(db,"adminAuditLogs")).key;updates[`adminAuditLogs/${id}`]={action:"USER_MODERATION_TAG_UPDATED",targetUid:uid,adminUid:currentUser.uid,reason:tag.toLowerCase(),createdAt:now};await update(ref(db),updates);showToast("User moderation tag saved.");window.switchAdminTab("users");}catch(e){reportDatabaseError("user tag",e);}};
     window.gtx18SendMailbox=async()=>{if(!isCurrentUserAdmin||!currentUser)return;const uid=(document.getElementById("gtx18MailUid")?.value||"").trim(),subject=(document.getElementById("gtx18MailSubject")?.value||"").trim().slice(0,120),body=(document.getElementById("gtx18MailBody")?.value||"").trim().slice(0,3000);if(!uid||!subject||!body){showToast("Enter recipient UID, subject and message.");return;}try{const id=push(ref(db,`adminMailbox/${uid}`)).key,now=Date.now(),updates={};updates[`adminMailbox/${uid}/${id}`]={subject,body,createdAt:now,fromAdminUid:currentUser.uid};const logId=push(ref(db,"adminAuditLogs")).key;updates[`adminAuditLogs/${logId}`]={action:"ADMIN_MAIL_SENT",targetUid:uid,adminUid:currentUser.uid,reason:subject,createdAt:now};await update(ref(db),updates);showToast("Mailbox message sent.");document.getElementById("gtx18MailSubject").value="";document.getElementById("gtx18MailBody").value="";}catch(e){reportDatabaseError("send admin mailbox",e);}};
 
-    // Conversation inspector: all conversations are reviewable only by verified admins. Each open is audited.
+    // Private conversation inspection is disabled.
     window.gtx18InspectConversation=()=>showToast("Conversation review disabled");
 
     // Extend existing admin tabs without replacing existing moderation tools.
     const gtx18BaseAdminRender=window.renderAdminActiveTab;
     window.renderAdminActiveTab=async tab=>{
-      if(tab==="inspector"){
-        if(!isCurrentUserAdmin)return;
-        const c=document.getElementById("adminPanelContent");
-        c.innerHTML='<p class="p-3">Loading users…</p>';
-        try {
-          const users=(await get(ref(db,"users"))).val()||{};
-          const opts=Object.entries(users).map(([id,u])=>`<option value="${escapeHtml(id)}">${escapeHtml(u.email||id)}</option>`).join('');
-          c.innerHTML=`<div class="gtx-card p-3 rounded-xl space-y-2"><b>Conversation encryption audit</b><p class="text-xs opacity-70">Only record status and timestamps are returned. No message contents or keys.</p><select id="auditA" class="w-full gtx-pill-input p-2"><option value="">Select first user</option>${opts}</select><select id="auditB" class="w-full gtx-pill-input p-2"><option value="">Select second user</option>${opts}</select><button id="auditRun" class="gtx-accent-bg rounded-xl p-2">Run / refresh audit</button><div id="auditResults" class="space-y-2 text-xs"></div></div>`;
-          c.querySelector('#auditRun').onclick=async()=>{
-            const out=c.querySelector('#auditResults'), a=c.querySelector('#auditA').value,b=c.querySelector('#auditB').value;
-            if(!a||!b||a===b){out.textContent='Choose two different users.';return;}
-            out.textContent='Loading audit…';
-            try{const token=await auth.currentUser.getIdToken();const res=await fetch('https://us-central1-gtxmessenger.cloudfunctions.net/encryptionAudit20',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({a,b})});if(!res.ok)throw Error('Audit service returned '+res.status);const data=await res.json();out.replaceChildren();const summary=document.createElement('p');summary.textContent=`${data.rows.length} records shown${data.truncated?' (latest 500)':''}. Encrypted format: ${data.counts.encrypted||0}; plaintext: ${data.counts.unencrypted||0}; malformed: ${data.counts.malformed||0}; deleted: ${data.counts.deleted||0}.`;out.append(summary);for(const r of data.rows){const el=document.createElement('div');el.className='gtx-card rounded-xl p-2';el.textContent=`${r.status.toUpperCase()} • ${r.time?new Date(r.time).toLocaleString():'Unknown date'} • ${r.id}`;out.append(el);}}catch(e){out.textContent='Audit unavailable: '+e.message+'. Deploy the audit Cloud Function first.';}
-          };
-        }catch(e){c.textContent='Unable to load users: '+e.message;}return;
-      }
       if(tab==="mailbox"){if(!isCurrentUserAdmin)return;document.getElementById("adminPanelContent").innerHTML=`<div class="gtx-card rounded-2xl p-4 space-y-3"><h3 class="font-bold text-sm">Send official mailbox message</h3><p class="text-[11px] opacity-70">Messages are delivered to the user's GTX mailbox, not their personal conversation.</p><input id="gtx18MailUid" placeholder="Recipient Firebase UID" class="w-full px-3 py-2 rounded-xl gtx-pill-input text-xs"><input id="gtx18MailSubject" maxlength="120" placeholder="Subject" class="w-full px-3 py-2 rounded-xl gtx-pill-input text-xs"><textarea id="gtx18MailBody" maxlength="3000" rows="5" placeholder="Write the official notice…" class="w-full px-3 py-2 rounded-xl gtx-pill-input text-xs"></textarea><button onclick="gtx18SendMailbox()" class="px-4 py-2 rounded-xl gtx-accent-bg text-xs font-bold">Send mailbox message</button></div>`;return;}
       await gtx18BaseAdminRender(tab);
       if(tab==="users"){const c=document.getElementById("adminPanelContent");c.querySelectorAll(".gtx-card").forEach(card=>{const uid=card.querySelector(".opacity-60")?.textContent?.trim();if(!uid)return;const b=document.createElement("button");b.className="shrink-0 px-2 py-2 rounded-xl gtx-card text-[10px] text-cyan-300";b.textContent="Tag";b.onclick=()=>window.gtx18SetUserTag(uid);card.appendChild(b);const badge=document.createElement("span");badge.className="text-[10px] opacity-70";badge.textContent="Moderation tag: manage";card.querySelector(".min-w-0")?.appendChild(badge);});}
