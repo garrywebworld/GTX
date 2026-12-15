@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>GTX MESSENGER 1.8</title>
+  <title>GTX MESSENGER 2.0 Preview</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -458,7 +458,7 @@
       </div>
 
       <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-[11px] font-bold text-sky-300 uppercase tracking-widest mb-3">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Version 1.8 • Trust & Communication Update
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Version 2.0 • Experimental encryption
       </div>
 
       <h1 class="text-3xl sm:text-4xl font-black tracking-tight mb-2 text-white">
@@ -484,12 +484,12 @@
       </div>
 
       <button onclick="dismissPreloader()" class="px-7 py-3 rounded-2xl gtx-accent-bg font-extrabold text-xs sm:text-sm tracking-wide transition active:scale-95">
-        Enter GTX Messenger 1.8 <i class="fa-solid fa-arrow-right ml-1.5"></i>
+        Enter GTX Messenger 2.0 Preview <i class="fa-solid fa-arrow-right ml-1.5"></i>
       </button>
     </div>
 
     <div class="text-[11px] text-slate-400">
-      GTX MESSENGER 1.8 • Engineered by Garry
+      GTX MESSENGER 2.0 Preview • Engineered by Garry
     </div>
   </div>
 
@@ -521,7 +521,7 @@
           <div>
             <div class="flex items-center gap-1.5">
               <h1 class="font-black text-base sm:text-lg tracking-wide gtx-brand-highlight">GTX MESSENGER</h1>
-              <span class="px-1.5 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/40 text-[10px] font-extrabold gtx-accent-text">v1.8</span>
+              <span class="px-1.5 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/40 text-[10px] font-extrabold gtx-accent-text">v2.0 preview</span>
             </div>
             <p class="text-[11px] opacity-75">Made by Garry • </p>
           </div>
@@ -632,7 +632,7 @@
       </form>
 
       <div class="mt-4 pt-3 border-t border-white/10 text-[10px] opacity-65 text-center">
-        <i class="fa-solid fa-shield-heart mr-1"></i>Safety and transparency: authorized administrators may review conversations for reported incidents and moderation. See the GTX 1.8 Terms & Conditions for details.
+        <i class="fa-solid fa-shield-heart mr-1"></i>Experimental encryption. Legacy messages are not encrypted. Device keys cannot be recovered.
       </div>
     </div>
   </div>
@@ -651,7 +651,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
               <span class="font-black text-sm tracking-wide gtx-brand-highlight truncate">GTX MESSENGER</span>
-              <span class="px-1.5 py-0.2 rounded bg-sky-500/20 text-[9px] font-bold gtx-accent-text">1.8</span>
+              <span class="px-1.5 py-0.2 rounded bg-sky-500/20 text-[9px] font-bold gtx-accent-text">2.0 preview</span>
             </div>
             <div id="activeGlobalPersonaBadge" class="text-[11px] opacity-75 truncate">Loading identity...</div>
           </div>
@@ -762,7 +762,7 @@
           
         </div>
         <h2 class="text-xl sm:text-2xl font-black tracking-tight mb-1">
-          Welcome to <span class="gtx-brand-highlight">GTX MESSENGER 1.8</span>
+          Welcome to <span class="gtx-brand-highlight">GTX MESSENGER 2.0 Preview</span>
         </h2>
         <p class="text-xs opacity-75 max-w-sm mb-4">
           Select an existing conversation, manage friend requests, or launch a group community with your accepted friends.
@@ -803,7 +803,7 @@
               <div class="flex items-center gap-2 text-xs opacity-75 truncate">
                 <span id="chatHeaderUsername" class="gtx-accent-text font-semibold truncate">@username</span>
                 <span>•</span>
-                <span id="chatHeaderTyping" class="text-[11px] text-emerald-400">Real-Time Encrypted</span>
+                <span id="chatHeaderTyping" class="text-[11px] text-emerald-400">Experimental encryption</span>
               </div>
             </div>
           </div>
@@ -840,7 +840,8 @@
           </div>
         </header>
 
-        <!-- Messages Container -->
+        <div class="px-3 py-1 text-xs opacity-75">Experimental device encryption · <button class="underline" onclick="gtx20Fingerprint()">My key fingerprint</button></div>
+<!-- Messages Container -->
         <div id="gtx14MessageTools" class="px-3 pt-2 space-y-2 shrink-0">
         <input id="gtx14MessageSearch" type="search" placeholder="Search messages in this conversation..." oninput="gtx14ApplySearch(this.value)" class="w-full px-3 py-2 rounded-xl gtx-pill-input text-xs" />
         <div id="gtx14PinnedPanel" class="hidden p-2 rounded-xl gtx-card text-xs"></div>
@@ -910,8 +911,6 @@
               oninput="handleInputTyping(this)"
               class="flex-1 px-4 py-2.5 rounded-2xl gtx-pill-input text-base sm:text-sm resize-none max-h-28 focus:outline-none focus:border-sky-400"
             ></textarea>
-
-            <button type="button" id="voiceRecordBtn" onclick="gtx18ToggleVoiceRecording()" class="w-10 h-10 rounded-2xl gtx-card text-rose-400 flex items-center justify-center shrink-0" title="Record voice message" aria-label="Record voice message"><i class="fa-solid fa-microphone"></i></button>
             <button
               id="sendMsgBtn"
               type="button"
@@ -933,7 +932,7 @@
   <!-- GTX 1.8 mandatory terms and transparent moderation disclosure -->
   <div id="gtx18TermsModal" class="hidden fixed inset-0 z-[120] bg-black/90 backdrop-blur-xl flex items-center justify-center p-4">
     <section class="w-full max-w-xl gtx-panel border rounded-3xl p-6 shadow-2xl max-h-[90dvh] flex flex-col">
-      <div class="flex items-center gap-3 mb-3"><div class="w-11 h-11 rounded-2xl gtx-accent-bg flex items-center justify-center"><i class="fa-solid fa-scale-balanced"></i></div><div><h2 class="text-xl font-black">GTX Messenger 1.8 — Terms & Conditions</h2><p class="text-xs opacity-70">Required before using the application</p></div></div>
+      <div class="flex items-center gap-3 mb-3"><div class="w-11 h-11 rounded-2xl gtx-accent-bg flex items-center justify-center"><i class="fa-solid fa-scale-balanced"></i></div><div><h2 class="text-xl font-black">GTX Messenger 2.0 Preview — Terms & Conditions</h2><p class="text-xs opacity-70">Required before using the application</p></div></div>
       <div class="touch-scroll text-xs leading-relaxed space-y-3 pr-1">
         <p>By continuing, you agree to use GTX Messenger lawfully and respectfully. Do not use the service for harassment, threats, spam, impersonation or unlawful activity.</p>
         <div class="p-3 rounded-2xl gtx-card border border-amber-400/40"><b class="text-amber-300">Administrator review notice</b><p class="mt-1">GTX Messenger administrators can review conversations and related account information when handling safety complaints, investigating reports, preventing abuse or enforcing community rules. Authorized access is limited to designated administrators and should be recorded in the administrator audit log. Do not send information you would not want reviewed for these stated purposes.</p></div>
@@ -1423,7 +1422,6 @@
           <button onclick="switchAdminTab('warnings')" id="adminTab_warnings" class="px-3.5 py-1.5 rounded-xl gtx-card text-xs font-bold">Warnings</button>
           <button onclick="switchAdminTab('reports')" id="adminTab_reports" class="px-3.5 py-1.5 rounded-xl gtx-card text-xs font-bold">Reported Content</button>
           <button onclick="switchAdminTab('audit')" id="adminTab_audit" class="px-3.5 py-1.5 rounded-xl gtx-card text-xs font-bold">Audit Logs</button>
-          <button onclick="switchAdminTab('inspector')" id="adminTab_inspector" class="px-3.5 py-1.5 rounded-xl gtx-card text-xs font-bold">Chat Review</button>
           <button onclick="switchAdminTab('mailbox')" id="adminTab_mailbox" class="px-3.5 py-1.5 rounded-xl gtx-card text-xs font-bold">Send Mail</button>
         </div>
         <input id="adminUserSearchInput" type="text" oninput="renderAdminActiveTab()" placeholder="Filter users, UIDs or @usernames..." class="px-3 py-1.5 rounded-xl gtx-pill-input text-xs w-60" />
@@ -1560,7 +1558,7 @@
     const db = getDatabase(app);
     const storage = getStorage(app);
 
-    const APP_VERSION = "1.8";
+    const APP_VERSION = "2.0-preview";
 
     // PRELOADER
     const barEl = document.getElementById("preloaderBar");
@@ -1720,14 +1718,12 @@
   "rules": {
     ".read": false,
     ".write": false,
-
     "admins": {
       "$uid": {
         ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
         ".write": false
       }
     },
-
     "users": {
       ".read": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
       "$uid": {
@@ -1751,7 +1747,6 @@
         }
       }
     },
-
     "friendRequests": {
       "incoming": {
         "$targetUid": {
@@ -1774,7 +1769,6 @@
         }
       }
     },
-
     "identities": {
       ".read": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
       "$identityId": {
@@ -1783,7 +1777,6 @@
         ".validate": "!newData.exists() || (newData.hasChildren(['ownerUid', 'username', 'displayName', 'isPublic']) && newData.child('username').isString() && newData.child('displayName').isString())"
       }
     },
-
     "usernameIndex": {
       ".read": "auth != null",
       "$username": {
@@ -1791,14 +1784,12 @@
         ".validate": "!newData.exists() || (newData.hasChildren(['identityId', 'ownerUid', 'displayName']) && newData.child('ownerUid').val() === auth.uid)"
       }
     },
-
     "conversationMembers": {
       "$conversationId": {
         ".read": "auth != null && (!data.exists() || data.child(auth.uid).val() === true || data.child(auth.uid).child('active').val() === true || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
         ".write": "auth != null && ((!data.exists() && (newData.child(auth.uid).val() === true || newData.child(auth.uid).child('active').val() === true)) || (data.exists() && (data.child(auth.uid).val() === true || data.child(auth.uid).child('active').val() === true)))"
       }
     },
-
     "conversations": {
       ".read": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
       "$conversationId": {
@@ -1806,16 +1797,15 @@
         ".write": "auth != null && ((!data.exists() && (newData.child('participants').child(auth.uid).val() === true || newData.child('members').child(auth.uid).val() === true)) || (data.exists() && (data.child('participants').child(auth.uid).val() === true || data.child('members').child(auth.uid).val() === true || root.child('conversationMembers').child($conversationId).child(auth.uid).val() === true || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)))"
       }
     },
-
     "messages": {
       "$conversationId": {
-        ".read": "auth != null && (root.child('conversations').child($conversationId).child('participants').child(auth.uid).val() === true || root.child('conversations').child($conversationId).child('members').child(auth.uid).val() === true || root.child('conversationMembers').child($conversationId).child(auth.uid).val() === true || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+        ".read": "auth != null && (root.child('conversations').child($conversationId).child('participants').child(auth.uid).val() === true || root.child('conversations').child($conversationId).child('members').child(auth.uid).val() === true || root.child('conversationMembers').child($conversationId).child(auth.uid).val() === true)",
         "$messageId": {
-          ".write": "auth != null && !root.child('conversations').child($conversationId).child('blockedBy').exists() && (root.child('conversations').child($conversationId).child('participants').child(auth.uid).val() === true || root.child('conversations').child($conversationId).child('members').child(auth.uid).val() === true || root.child('conversationMembers').child($conversationId).child(auth.uid).val() === true)"
+          ".write": "auth != null && !root.child('conversations').child($conversationId).child('blockedBy').exists() && (root.child('conversations').child($conversationId).child('participants').child(auth.uid).val() === true || root.child('conversations').child($conversationId).child('members').child(auth.uid).val() === true || root.child('conversationMembers').child($conversationId).child(auth.uid).val() === true)",
+          ".validate": "(data.exists() && !data.child('envelope20').exists() && newData.child('text').val() === data.child('text').val()) || (newData.child('deleted').val() === true && data.exists() && data.child('senderUid').val() === auth.uid) || (newData.child('envelope20').hasChildren(['v','iv','cipher','wrapped']) && !newData.child('text').exists() && !newData.child('replyTo').exists() && !newData.child('audioUrl').exists() && (data.exists() ? newData.child('senderUid').val() === data.child('senderUid').val() : newData.child('senderUid').val() === auth.uid))"
         }
       }
     },
-
     "userWarnings": {
       "$targetUid": {
         ".read": "auth != null && (auth.uid === $targetUid || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
@@ -1825,14 +1815,12 @@
         }
       }
     },
-
     "reports": {
       ".read": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
       "$reportId": {
         ".write": "auth != null && (!data.exists() || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)"
       }
     },
-
     "adminMailbox": {
       "$uid": {
         ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
@@ -1842,18 +1830,23 @@
         }
       }
     },
-
     "adminUserTags": {
       ".read": "auth != null",
       "$uid": {
         ".write": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)"
       }
     },
-
     "adminAuditLogs": {
       ".read": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
       "$logId": {
         ".write": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)"
+      }
+    },
+    "encryptionKeys20": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['n','e','kty']) && newData.child('kty').val() === 'RSA'"
       }
     }
   }
@@ -1968,7 +1961,7 @@
             username: emailPrefix,
             displayName,
             photoURL,
-            bio: "Available on GTX Messenger 1.8",
+            bio: "Available on GTX Messenger 2.0 Preview",
             statusText: "Online",
             isPublic: true,
             createdAt: now
@@ -2927,10 +2920,11 @@
 
       if (activeMessageUnsub) activeMessageUnsub();
       const msgQuery = query(ref(db, `messages/${convId}`), limitToLast(150));
-      activeMessageUnsub = onValue(msgQuery, (snap) => {
+      activeMessageUnsub = onValue(msgQuery, async (snap) => {
         const msgs = [];
         snap.forEach((child) => { msgs.push({ messageId: child.key, ...child.val() }); });
-        renderMessages(msgs);
+        const decoded=await Promise.all(msgs.map(m=>open20(m,convId)));
+        if(activeConversationId===convId)renderMessages(decoded);
       }, (err) => reportDatabaseError(`messages/${convId}`, err));
 
       // Listen for typing indicator (unsubscribe the previous chat listener first).
@@ -3206,6 +3200,20 @@
       document.getElementById("replyPreviewBar").classList.add("hidden");
     };
 
+
+    // GTX 2.0 experimental device encryption (not Signal or a ratchet).
+    const enc20=new TextEncoder(), dec20=new TextDecoder();
+    const b20=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+    const u20=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+    let keyJobs20=new Map();
+    function local20(uid, value){return new Promise((resolve,reject)=>{const r=indexedDB.open('gtx20-device-keys',1);r.onupgradeneeded=()=>r.result.createObjectStore('keys');r.onerror=()=>reject(r.error);r.onsuccess=()=>{const d=r.result,t=d.transaction('keys',value?'readwrite':'readonly'),q=value?t.objectStore('keys').add(value,uid):t.objectStore('keys').get(uid);t.oncomplete=()=>{d.close();resolve(q.result)};t.onerror=()=>{d.close();reject(t.error)};};});}
+    async function fingerprint20(j){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc20.encode(JSON.stringify([j.n,j.e]))))).map(x=>x.toString(16).padStart(2,'0')).join('');}
+    function keys20(uid){if(!keyJobs20.has(uid)){const job=(async()=>{if(!crypto.subtle)throw Error('HTTPS required');let k=await local20(uid);const path=ref(db,`encryptionKeys20/${uid}`), remote=(await get(path)).val();if(!k){if(remote)throw Error('Original encryption device required; no key reset performed');const pair=await crypto.subtle.generateKey({name:'RSA-OAEP',modulusLength:3072,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},false,['encrypt','decrypt']);k={privateKey:pair.privateKey,jwk:await crypto.subtle.exportKey('jwk',pair.publicKey)};await local20(uid,k);}if(remote&&await fingerprint20(remote)!==await fingerprint20(k.jwk))throw Error('Device key mismatch');if(!remote)await set(path,k.jwk);return k;})();keyJobs20.set(uid,job);job.catch(()=>keyJobs20.delete(uid));}return keyJobs20.get(uid);}
+    window.gtx20Fingerprint=async()=>{try{const k=await keys20(currentUser.uid);prompt('Share this fingerprint through a trusted channel:',await fingerprint20(k.jwk));}catch(e){showToast(e.message);}};
+    async function seal20(conv,id,payload){const uid=currentUser.uid;await keys20(uid);const members=(await get(ref(db,`conversationMembers/${conv}`))).val()||{};const ids=Object.keys(members).filter(x=>members[x]===true||members[x]?.active===true);if(!ids.includes(uid))throw Error('Membership unavailable');const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']);const raw=await crypto.subtle.exportKey('raw',key), wrapped={};for(const member of ids){const j=(await get(ref(db,`encryptionKeys20/${member}`))).val();if(!j)throw Error('All participants must open 2.0 first');const fp=await fingerprint20(j);if(member!==uid){const pin=`gtx20-pin-${uid}-${member}`;if(localStorage.getItem(pin)!==fp){const entered=prompt(`Verify encryption fingerprint for UID ${member} with that person through a trusted channel. Enter their fingerprint (key may be new or changed):`);if(entered!==fp)throw Error('Fingerprint not verified');localStorage.setItem(pin,fp);}}const pub=await crypto.subtle.importKey('jwk',j,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);wrapped[member]=b20(await crypto.subtle.encrypt({name:'RSA-OAEP'},pub,raw));}const iv=crypto.getRandomValues(new Uint8Array(12));const aad=enc20.encode(JSON.stringify([conv,id,uid]));const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad},key,enc20.encode(JSON.stringify(payload)));return {v:1,iv:b20(iv),cipher:b20(cipher),wrapped};}
+    async function open20(m,conv){if(m.deleted)return {...m,text:'This message was deleted',replyTo:null};if(!m.envelope20)return {...m,text:'[Legacy · unencrypted] '+(m.text||'')};try{const uid=currentUser.uid,k=await keys20(uid),e=m.envelope20;const raw=await crypto.subtle.decrypt({name:'RSA-OAEP'},k.privateKey,u20(e.wrapped[uid]));const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:u20(e.iv),additionalData:enc20.encode(JSON.stringify([conv,m.messageId,m.senderUid]))},key,u20(e.cipher));const v=JSON.parse(dec20.decode(plain));return {...m,text:v.text,replyTo:v.replyTo||null};}catch(e){return {...m,text:'[Encrypted message unavailable on this device]',replyTo:null};}}
+    onAuthStateChanged(auth,user=>{if(user)keys20(user.uid).catch(e=>showToast('Encryption: '+e.message));});
+
     window.handleSendMessage = async () => {
       if (!currentUser || !activeConversationId) return;
       const input = document.getElementById("messageInput");
@@ -3219,18 +3227,16 @@
         return;
       }
 
-      input.value = "";
-      input.style.height = "auto";
-      input.focus({ preventScroll: true });
-
       const quoted = replyQuoteState ? { ...replyQuoteState } : null;
-      window.clearReplyQuote();
       playSynthPop(640, 0.05);
 
       const now = Date.now();
       const newMsgRef = push(ref(db, `messages/${activeConversationId}`));
 
       try {
+        const convId=activeConversationId;
+        const envelope20=await seal20(convId,newMsgRef.key,{text,replyTo:quoted});
+        if(activeConversationId!==convId)throw Error("Conversation changed");
         await set(newMsgRef, {
           conversationId: activeConversationId,
           senderUid: currentUser.uid,
@@ -3238,18 +3244,19 @@
           senderUsername: persona.username,
           senderDisplayName: persona.displayName,
           senderPhotoURL: persona.photoURL,
-          text,
-          replyTo: quoted,
+          envelope20,
           createdAt: now,
           deleted: false
         });
 
         await update(ref(db, `conversations/${activeConversationId}`), {
-          lastMessage: `${persona.displayName}: ${text.slice(0, 60)}`,
+          lastMessage: "Encrypted message",
           lastMessageAt: now,
           updatedAt: now
         });
 
+        if(input.value.trim()===text)input.value="";
+        window.clearReplyQuote();
         // Clear typing indicator
         set(ref(db, `conversations/${activeConversationId}/typing/${currentUser.uid}`), null);
       } catch (err) {
@@ -3273,7 +3280,7 @@
       if (!activeConversationId || !currentUser) return;
       try {
         await update(ref(db, `messages/${activeConversationId}/${messageId}`), {
-          text: "This message was deleted",
+          text: null, replyTo: null, envelope20: null,
           deleted: true
         });
       } catch (err) {
@@ -3304,19 +3311,21 @@
       const persona = myIdentities[defaultIdentityId] || Object.values(myIdentities)[0];
       const now = Date.now();
       try {
-        await set(push(ref(db, `messages/${targetConvId}`)), {
+        const target=push(ref(db, `messages/${targetConvId}`));
+        const envelope20=await seal20(targetConvId,target.key,{text:`[Forwarded] ${messageToForward}`});
+        await set(target, {
           conversationId: targetConvId,
           senderUid: currentUser.uid,
           senderIdentityId: persona?.identityId || "gtx",
           senderUsername: persona?.username || "user",
           senderDisplayName: persona?.displayName || "User",
           senderPhotoURL: persona?.photoURL || "",
-          text: `[Forwarded] ${messageToForward}`,
+          envelope20,
           createdAt: now,
           deleted: false
         });
         await update(ref(db, `conversations/${targetConvId}`), {
-          lastMessage: `[Forwarded] ${messageToForward.slice(0, 40)}`,
+          lastMessage: "Encrypted message",
           lastMessageAt: now
         });
         closeModal("forwardModal");
@@ -4251,12 +4260,12 @@
     window.editOwnMessage = async messageId => {
       if(!activeConversationId||!currentUser)return;
       try{const snap=await get(ref(db,`messages/${activeConversationId}/${messageId}`));if(!snap.exists())return;const m=snap.val();if(m.senderUid!==currentUser.uid||m.deleted)return;
-        const value=prompt('Edit your message:',m.text||'');if(value===null)return;if(!value.trim()){showToast('Message cannot be empty.');return;}
-        await update(ref(db,`messages/${activeConversationId}/${messageId}`),{text:value.trim(),edited:true,editedAt:Date.now()});showToast('Message edited.');
+        const decoded=await open20({...m,messageId},activeConversationId);const value=prompt('Edit your message:',decoded.text||'');if(value===null)return;if(!value.trim()){showToast('Message cannot be empty.');return;}
+        await update(ref(db,`messages/${activeConversationId}/${messageId}`),{envelope20:await seal20(activeConversationId,messageId,{text:value.trim(),replyTo:decoded.replyTo||null}),text:null,replyTo:null,edited:true,editedAt:Date.now()});showToast('Message edited.');
       }catch(e){reportDatabaseError('editMessage',e);}
     };
     window.openPasswordChange = () => gtx12EnsureModal('gtx12PasswordModal','Change password',`<form id="gtx12PasswordForm" class="space-y-3"><input id="gtx12CurrentPass" type="password" autocomplete="current-password" required placeholder="Current password" class="w-full p-3 rounded-xl gtx-pill-input"><input id="gtx12NewPass" type="password" autocomplete="new-password" required placeholder="New password" class="w-full p-3 rounded-xl gtx-pill-input"><input id="gtx12ConfirmPass" type="password" autocomplete="new-password" required placeholder="Confirm new password" class="w-full p-3 rounded-xl gtx-pill-input"><p class="text-xs opacity-70">At least 8 characters, including uppercase, lowercase and a special character.</p><button class="w-full p-3 rounded-xl gtx-accent-bg font-bold">Update password</button></form>`).querySelector('#gtx12PasswordForm').onsubmit=async e=>{e.preventDefault();const a=document.getElementById('gtx12CurrentPass').value,b=document.getElementById('gtx12NewPass').value,c=document.getElementById('gtx12ConfirmPass').value;if(!/^(?=.*[a-z])(?=.*[A-Z])(?=.*[^A-Za-z0-9]).{8,}$/.test(b)){showToast('Password does not meet requirements.');return;}if(b!==c){showToast('New passwords do not match.');return;}try{const credential=EmailAuthProvider.credential(currentUser.email,a);await reauthenticateWithCredential(currentUser,credential);await updatePassword(currentUser,b);showToast('Password updated successfully.');document.getElementById('gtx12PasswordModal').classList.add('hidden');}catch(err){showToast(err.message||'Could not update password.');}};
-    window.openDeveloperPage = () => gtx12EnsureModal('gtx12DeveloperModal','About GTX Messenger',`<div class="text-center space-y-3"><div class="mx-auto w-20 h-20 rounded-3xl gtx-accent-bg grid place-items-center text-2xl font-black">GTX</div><h2 class="text-2xl font-black">Made by Garry</h2><p class="text-sm opacity-75">@Garry · Administrator</p><p class="text-sm">GTX Messenger is developed and maintained by Garry. The administrator may moderate accounts that violate platform rules.</p><p class="text-xs opacity-60">GTX Messenger 1.8</p></div>`);
+    window.openDeveloperPage = () => gtx12EnsureModal('gtx12DeveloperModal','About GTX Messenger',`<div class="text-center space-y-3"><div class="mx-auto w-20 h-20 rounded-3xl gtx-accent-bg grid place-items-center text-2xl font-black">GTX</div><h2 class="text-2xl font-black">Made by Garry</h2><p class="text-sm opacity-75">@Garry · Administrator</p><p class="text-sm">GTX Messenger is developed and maintained by Garry. The administrator may moderate accounts that violate platform rules.</p><p class="text-xs opacity-60">GTX Messenger 2.0 Preview</p></div>`);
     // Profile view is opened by clicking the chat title; keep the existing title navigation behaviour and enrich it.
     const gtx12OriginalHeaderTitleClick=window.handleHeaderTitleClick;
     window.handleHeaderTitleClick=()=>{const conv=conversationsCache[activeConversationId];if(conv?.isGroup){if(typeof gtx12OriginalHeaderTitleClick==='function')gtx12OriginalHeaderTitleClick();return;}const uid=Object.keys(conv?.participants||{}).find(x=>x!==currentUser?.uid);if(uid)window.openPublicProfile(uid);};
@@ -4299,7 +4308,7 @@
       return gtx12OriginalSendMessage(...args);
     };
     // Preserve app's existing presence implementation; it already uses .info/connected and onDisconnect.
-    document.title='GTX Messenger 1.8';
+    document.title='GTX Messenger 2.0 Preview';
     document.body.classList.add('gtx12-enhanced');
 
 
@@ -4442,13 +4451,13 @@
       try { if(currentUser) localStorage.setItem(`gtx_v1_6_ack_${currentUser.uid}`,"1"); } catch(_) {}
       closeModal("updateAnnouncementModal");
     };
-    document.title="GTX Messenger 1.8";
+    document.title="GTX Messenger 2.0 Preview";
     document.body.classList.add("gtx14-enhanced");
 
 
 
-    // ================= GTX MESSENGER 1.8 =================
-    const GTX18_TERMS_VERSION = "1.8-2026-11-28";
+    // ================= GTX MESSENGER 2.0 Preview =================
+    const GTX18_TERMS_VERSION = "1_8-2026-11-28";
     let gtx18MediaRecorder = null;
     let gtx18AudioChunks = [];
     let gtx18Recording = false;
@@ -4463,48 +4472,11 @@
     }
     window.gtx18AcceptTerms=async()=>{
       if(!currentUser || !document.getElementById("gtx18TermsCheck").checked)return;
-      try{await set(ref(db,`users/${currentUser.uid}/termsAcceptance/${GTX18_TERMS_VERSION}`),{accepted:true,version:GTX18_TERMS_VERSION,acceptedAt:Date.now(),disclosure:"admin_conversation_review_for_safety_and_complaints"});document.getElementById("gtx18TermsModal").classList.add("hidden");showToast("Terms accepted. Welcome to GTX Messenger 1.8.");}
+      try{await set(ref(db,`users/${currentUser.uid}/termsAcceptance/${GTX18_TERMS_VERSION}`),{accepted:true,version:GTX18_TERMS_VERSION,acceptedAt:Date.now(),disclosure:"admin_conversation_review_for_safety_and_complaints"});document.getElementById("gtx18TermsModal").classList.add("hidden");showToast("Terms accepted. Welcome to GTX Messenger 2.0 Preview.");}
       catch(e){reportDatabaseError("terms acceptance",e);showToast("Could not save acceptance. Please check Firebase rules.");}
     };
 
-    // Voice notes use Firebase Storage; never put large audio blobs in Realtime Database.
-    window.gtx18ToggleVoiceRecording=async()=>{
-      if(!currentUser||!activeConversationId){showToast("Open a conversation before recording.");return;}
-      const btn=document.getElementById("voiceRecordBtn");
-      if(gtx18Recording && gtx18MediaRecorder){gtx18MediaRecorder.stop();return;}
-      if(!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder){showToast("Voice recording is not supported by this browser.");return;}
-      try{
-        const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-        const mime=["audio/webm;codecs=opus","audio/webm","audio/mp4"].find(t=>MediaRecorder.isTypeSupported(t))||"";
-        gtx18MediaRecorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);gtx18AudioChunks=[];
-        gtx18MediaRecorder.ondataavailable=e=>{if(e.data?.size)gtx18AudioChunks.push(e.data);};
-        gtx18MediaRecorder.onstop=async()=>{
-          stream.getTracks().forEach(t=>t.stop());gtx18Recording=false;if(btn){btn.innerHTML='<i class="fa-solid fa-microphone"></i>';btn.classList.remove("text-rose-300");}
-          const blob=new Blob(gtx18AudioChunks,{type:gtx18MediaRecorder.mimeType||"audio/webm"});
-          if(!blob.size){showToast("No audio was recorded.");return;}
-          if(blob.size>8*1024*1024){showToast("Voice message exceeds 8 MB. Record a shorter message.");return;}
-          await gtx18SendVoice(blob);
-        };
-        gtx18MediaRecorder.start();gtx18Recording=true;if(btn){btn.innerHTML='<i class="fa-solid fa-stop"></i>';btn.classList.add("text-rose-300");}
-        showToast("Recording… tap the stop button to send.");
-      }catch(e){console.warn(e);showToast("Microphone permission was denied or unavailable.");}
-    };
-    async function gtx18SendVoice(blob){
-      try{
-        const convId=activeConversationId, id=push(ref(db,`messages/${convId}`)).key;
-        const ext=blob.type.includes("mp4")?"m4a":"webm";
-        const path=`voiceMessages/${convId}/${currentUser.uid}/${id}.${ext}`;
-        const fileRef=storageRef(storage,path);
-        await uploadBytes(fileRef,blob,{contentType:blob.type||"audio/webm"});
-        const url=await getDownloadURL(fileRef);
-        const persona=myIdentities[document.getElementById("chatPersonaSelect").value||defaultIdentityId]||Object.values(myIdentities)[0];
-        const now=Date.now();
-        await set(ref(db,`messages/${convId}/${id}`),{messageId:id,conversationId:convId,senderUid:currentUser.uid,senderIdentityId:persona?.identityId||"",senderUsername:persona?.username||"user",senderDisplayName:persona?.displayName||"User",senderPhotoURL:persona?.photoURL||"",type:"voice",audioUrl:url,storagePath:path,text:"Voice message",createdAt:now,deleted:false});
-        await update(ref(db,`conversations/${convId}`),{lastMessage:"Voice message",lastMessageAt:now,updatedAt:now});
-        showToast("Voice message sent.");
-      }catch(e){reportDatabaseError("voice message upload",e);showToast("Voice message failed. Check Firebase Storage rules.");}
-    }
-
+    window.gtx18ToggleVoiceRecording=()=>showToast("Voice messaging disabled in 2.0");
     // Admin identity badge is public and informational; authorization still uses trusted UIDs/claims.
     window.gtx18IsAdminUid=uid=>GTX_ADMIN_UIDS.includes(uid);
     window.gtx18AdminBadge=uid=>window.gtx18IsAdminUid(uid)?'<span class="ml-1 px-1.5 py-0.5 rounded-md bg-purple-500/20 border border-purple-400/40 text-purple-300 text-[9px] font-black">ADMIN ✓</span>':'';
@@ -4523,7 +4495,7 @@ ${note}`,createdAt:now,fromAdminUid:currentUser.uid,reportId};const logId=push(r
     window.gtx18SendMailbox=async()=>{if(!isCurrentUserAdmin||!currentUser)return;const uid=(document.getElementById("gtx18MailUid")?.value||"").trim(),subject=(document.getElementById("gtx18MailSubject")?.value||"").trim().slice(0,120),body=(document.getElementById("gtx18MailBody")?.value||"").trim().slice(0,3000);if(!uid||!subject||!body){showToast("Enter recipient UID, subject and message.");return;}try{const id=push(ref(db,`adminMailbox/${uid}`)).key,now=Date.now(),updates={};updates[`adminMailbox/${uid}/${id}`]={subject,body,createdAt:now,fromAdminUid:currentUser.uid};const logId=push(ref(db,"adminAuditLogs")).key;updates[`adminAuditLogs/${logId}`]={action:"ADMIN_MAIL_SENT",targetUid:uid,adminUid:currentUser.uid,reason:subject,createdAt:now};await update(ref(db),updates);showToast("Mailbox message sent.");document.getElementById("gtx18MailSubject").value="";document.getElementById("gtx18MailBody").value="";}catch(e){reportDatabaseError("send admin mailbox",e);}};
 
     // Conversation inspector: all conversations are reviewable only by verified admins. Each open is audited.
-    window.gtx18InspectConversation=async convId=>{if(!isCurrentUserAdmin||!currentUser)return;try{const snap=await get(ref(db,`messages/${convId}`));const messages=Object.entries(snap.val()||{}).map(([id,m])=>({id,...m})).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));const logId=push(ref(db,"adminAuditLogs")).key;await set(ref(db,`adminAuditLogs/${logId}`),{action:"CONVERSATION_REVIEW_OPENED",conversationId:convId,adminUid:currentUser.uid,reason:"Authorized moderation review; user disclosure presented at terms acceptance",createdAt:Date.now(),messageCount:messages.length});const content=document.getElementById("adminPanelContent");content.innerHTML=`<button onclick="switchAdminTab('inspector')" class="mb-2 px-3 py-2 rounded-xl gtx-card text-xs">← Conversations</button><div class="text-xs opacity-70 mb-2">Review access recorded in admin audit logs. Conversation ${escapeHtml(convId)}</div>`+messages.map(m=>`<div class="p-3 rounded-xl gtx-card mb-2"><div class="text-[10px] opacity-60">${escapeHtml(m.senderDisplayName||m.senderUid||"User")} • ${new Date(m.createdAt||Date.now()).toLocaleString()}</div><div class="text-xs mt-1 whitespace-pre-wrap break-words">${m.type==="voice"&&m.audioUrl?`<audio controls src="${escapeHtml(m.audioUrl)}"></audio>`:escapeHtml(m.text||"")}</div></div>`).join("")||'<div class="text-xs opacity-60">No messages in this conversation.</div>';}catch(e){reportDatabaseError("conversation inspector",e);}};
+    window.gtx18InspectConversation=()=>showToast("Conversation review disabled");
 
     // Extend existing admin tabs without replacing existing moderation tools.
     const gtx18BaseAdminRender=window.renderAdminActiveTab;
@@ -4539,7 +4511,7 @@ ${note}`,createdAt:now,fromAdminUid:currentUser.uid,reportId};const logId=push(r
     const gtx18ProfileBase=window.openPublicProfile;
     window.openPublicProfile=async uid=>{await gtx18ProfileBase(uid);if(window.gtx18IsAdminUid(uid)){const h=document.querySelector("#gtx12ProfileModal h2");if(h&&!h.querySelector(".gtx18-profile-admin")){const b=document.createElement("span");b.className="gtx18-profile-admin ml-2 px-2 py-1 rounded-lg bg-purple-500/20 text-purple-300 text-[10px] font-black";b.textContent="ADMIN ✓";h.append(b);}}};
 
-    document.title="GTX Messenger 1.8";
+    document.title="GTX Messenger 2.0 Preview";
     // Update preloader and old privacy copy to accurately describe disclosed moderation.
     document.querySelectorAll("#preloaderScreen h1").forEach(el=>{if(!el.textContent.includes("1.8"))el.innerHTML='<span class="gtx-brand-highlight">GTX MESSENGER</span> 1.8';});
 
