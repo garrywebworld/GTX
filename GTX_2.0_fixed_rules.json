@@ -1,0 +1,142 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "admins": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
+        ".write": false
+      }
+    },
+    "users": {
+      ".read": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+        ".write": "auth != null && (auth.uid === $uid || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+        "status": {
+          ".read": "auth != null"
+        },
+        "friends": {
+          "$friendUid": {
+            ".read": "auth != null && (auth.uid === $uid || auth.uid === $friendUid)",
+            ".write": "auth != null && (auth.uid === $uid || (auth.uid === $friendUid && (root.child('friendRequests').child('incoming').child(auth.uid).child($uid).exists() || !newData.exists())))",
+            ".validate": "!newData.exists() || (newData.child('uid').val() === $friendUid && newData.child('username').isString() && newData.child('displayName').isString())"
+          }
+        },
+        "conversations": {
+          "$conversationId": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && (auth.uid === $uid || root.child('conversations').child($conversationId).child('participants').child(auth.uid).val() === true || root.child('conversations').child($conversationId).child('members').child(auth.uid).val() === true)"
+          }
+        },
+        "blockedUsers": {
+          "$otherUid": {
+            ".read": "auth != null && (auth.uid === $uid || auth.uid === $otherUid)"
+          }
+        }
+      }
+    },
+    "friendRequests": {
+      "incoming": {
+        "$targetUid": {
+          ".read": "auth != null && auth.uid === $targetUid",
+          "$senderUid": {
+            ".read": "auth != null && (auth.uid === $targetUid || auth.uid === $senderUid)",
+            ".write": "auth != null && (auth.uid === $senderUid || auth.uid === $targetUid)",
+            ".validate": "!newData.exists() || (newData.child('fromUid').val() === $senderUid && newData.child('toUid').val() === $targetUid && newData.child('status').val() === 'pending')"
+          }
+        }
+      },
+      "outgoing": {
+        "$senderUid": {
+          ".read": "auth != null && auth.uid === $senderUid",
+          "$targetUid": {
+            ".read": "auth != null && (auth.uid === $senderUid || auth.uid === $targetUid)",
+            ".write": "auth != null && (auth.uid === $senderUid || auth.uid === $targetUid)",
+            ".validate": "!newData.exists() || (newData.child('fromUid').val() === $senderUid && newData.child('toUid').val() === $targetUid && newData.child('status').val() === 'pending')"
+          }
+        }
+      }
+    },
+    "identities": {
+      ".read": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+      "$identityId": {
+        ".read": "auth != null && (!data.exists() || data.child('ownerUid').val() === auth.uid || data.child('isPublic').val() === true || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+        ".write": "auth != null && ((!data.exists() && newData.child('ownerUid').val() === auth.uid) || (data.exists() && data.child('ownerUid').val() === auth.uid && (!newData.exists() || newData.child('ownerUid').val() === auth.uid)))",
+        ".validate": "!newData.exists() || (newData.hasChildren(['ownerUid', 'username', 'displayName', 'isPublic']) && newData.child('username').isString() && newData.child('displayName').isString())"
+      }
+    },
+    "usernameIndex": {
+      ".read": "auth != null",
+      "$username": {
+        ".write": "auth != null && ((!data.exists() && newData.child('ownerUid').val() === auth.uid) || (data.exists() && data.child('ownerUid').val() === auth.uid && (!newData.exists() || newData.child('ownerUid').val() === auth.uid)))",
+        ".validate": "!newData.exists() || (newData.hasChildren(['identityId', 'ownerUid', 'displayName']) && newData.child('ownerUid').val() === auth.uid)"
+      }
+    },
+    "conversationMembers": {
+      "$conversationId": {
+        ".read": "auth != null && (!data.exists() || data.child(auth.uid).val() === true || data.child(auth.uid).child('active').val() === true || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+        ".write": "auth != null && ((!data.exists() && (newData.child(auth.uid).val() === true || newData.child(auth.uid).child('active').val() === true)) || (data.exists() && (data.child(auth.uid).val() === true || data.child(auth.uid).child('active').val() === true)))"
+      }
+    },
+    "conversations": {
+      ".read": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+      "$conversationId": {
+        ".read": "auth != null && (!data.exists() || data.child('participants').child(auth.uid).val() === true || data.child('members').child(auth.uid).val() === true || root.child('conversationMembers').child($conversationId).child(auth.uid).val() === true || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+        ".write": "auth != null && ((!data.exists() && (newData.child('participants').child(auth.uid).val() === true || newData.child('members').child(auth.uid).val() === true)) || (data.exists() && (data.child('participants').child(auth.uid).val() === true || data.child('members').child(auth.uid).val() === true || root.child('conversationMembers').child($conversationId).child(auth.uid).val() === true || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)))"
+      }
+    },
+    "messages": {
+      "$conversationId": {
+        ".read": "auth != null && (root.child('conversations').child($conversationId).child('participants').child(auth.uid).val() === true || root.child('conversations').child($conversationId).child('members').child(auth.uid).val() === true || root.child('conversationMembers').child($conversationId).child(auth.uid).val() === true)",
+        "$messageId": {
+          ".write": "auth != null && !root.child('conversations').child($conversationId).child('blockedBy').exists() && (root.child('conversations').child($conversationId).child('participants').child(auth.uid).val() === true || root.child('conversations').child($conversationId).child('members').child(auth.uid).val() === true || root.child('conversationMembers').child($conversationId).child(auth.uid).val() === true)",
+          ".validate": "(data.exists() && !data.child('envelope20').exists() && newData.child('text').val() === data.child('text').val()) || (newData.child('deleted').val() === true && data.exists() && data.child('senderUid').val() === auth.uid) || (newData.child('envelope20').hasChildren(['v','iv','cipher','wrapped']) && !newData.child('text').exists() && !newData.child('replyTo').exists() && !newData.child('audioUrl').exists() && (data.exists() ? newData.child('senderUid').val() === data.child('senderUid').val() : newData.child('senderUid').val() === auth.uid))"
+        }
+      }
+    },
+    "userWarnings": {
+      "$targetUid": {
+        ".read": "auth != null && (auth.uid === $targetUid || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+        "$warningId": {
+          ".write": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+          ".validate": "!newData.exists() || (newData.child('adminUid').val() === auth.uid && newData.child('reason').isString() && newData.child('createdAt').isNumber())"
+        }
+      }
+    },
+    "reports": {
+      ".read": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+      "$reportId": {
+        ".write": "auth != null && (!data.exists() || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)"
+      }
+    },
+    "adminMailbox": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+        "$messageId": {
+          ".write": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+          ".validate": "!newData.exists() || (newData.child('subject').isString() && newData.child('body').isString() && newData.child('createdAt').isNumber())"
+        }
+      }
+    },
+    "adminUserTags": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)"
+      }
+    },
+    "adminAuditLogs": {
+      ".read": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+      "$logId": {
+        ".write": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)"
+      }
+    },
+    "encryptionKeys20": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['n','e','kty']) && newData.child('kty').val() === 'RSA'"
+      }
+    }
+  }
+}
