@@ -1,0 +1,2 @@
+# GTX Messenger 2.1 Compact
+Upload all files and folders to the existing GitHub Pages repository root. Keep existing assets. Both entry URLs are supported. Layout is loaded from js/layout.js before app.js runs. No database migration or rules deployment is required. Existing extracted rules are included for reference only. This is a compact loader, not a Vite build or security boundary. Test login, chats, friends, groups, admin and mobile UI before replacing production. Serve over HTTP(S), not file://.
